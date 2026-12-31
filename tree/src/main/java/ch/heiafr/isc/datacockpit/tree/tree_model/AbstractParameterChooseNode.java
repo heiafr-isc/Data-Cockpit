@@ -26,6 +26,7 @@
  */
 package ch.heiafr.isc.datacockpit.tree.tree_model;
 
+import java.awt.LayoutManager;
 import java.lang.reflect.Array;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Modifier;
@@ -41,6 +42,8 @@ import javax.swing.tree.TreeNode;
 
 import ch.heiafr.isc.datacockpit.general_libraries.clazzes.ClassUtils;
 import ch.heiafr.isc.datacockpit.general_libraries.utils.Pair;
+import ch.heiafr.isc.datacockpit.tree.gui.AbstractGUIContainer;
+import ch.heiafr.isc.datacockpit.tree.gui.ParameterGUIContainer;
 
 
 public abstract class AbstractParameterChooseNode extends AbstractChooseNode {
@@ -71,6 +74,11 @@ public abstract class AbstractParameterChooseNode extends AbstractChooseNode {
 		this.annotationMap = annotationMap;
 	}
 	
+	@Override
+	public AbstractGUIContainer createGUIContainer(LayoutManager layout, int prefix) {
+		return new ParameterGUIContainer(this, layout, prefix);
+	}
+
 	public boolean isTypableType() {
 		return ClassUtils.isTypableType(parameterType);
 	}
