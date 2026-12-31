@@ -50,16 +50,8 @@ import javax.swing.JScrollPane;
 import javax.swing.tree.TreeNode;
 
 import ch.heiafr.isc.datacockpit.tree.tree_model.AbstractChooseNode;
-import ch.heiafr.isc.datacockpit.tree.tree_model.AbstractParameterChooseNode;
-import ch.heiafr.isc.datacockpit.tree.tree_model.ArrayChooseNode;
-import ch.heiafr.isc.datacockpit.tree.tree_model.UntypableArrayInstanceNode;
-import ch.heiafr.isc.datacockpit.tree.tree_model.BooleanChooseNode;
 import ch.heiafr.isc.datacockpit.tree.tree_model.ClassChooseNode;
-import ch.heiafr.isc.datacockpit.tree.tree_model.ConstructorChooseNode;
-import ch.heiafr.isc.datacockpit.tree.tree_model.ConstructorNodeChooserPointer;
-import ch.heiafr.isc.datacockpit.tree.tree_model.LeafChooseNode;
 import ch.heiafr.isc.datacockpit.tree.tree_model.ObjectConstructionTreeModel;
-import ch.heiafr.isc.datacockpit.tree.tree_model.TypableChooseNode;
 import ch.heiafr.isc.datacockpit.tree.tree_model.ObjectConstructionTreeModel.TreeModelUIManager;
 
 
@@ -212,29 +204,9 @@ public class HouseMadeTree<X> extends JScrollPane implements TreeModelUIManager,
 	}
 	
 	private AbstractGUIContainer getContainer(AbstractChooseNode node, int prefix) {
-		AbstractGUIContainer c;
-		c = guiComponentMap.get(node);
+		AbstractGUIContainer c = guiComponentMap.get(node);
 		if (c == null) {
-			LayoutManager man = getNewLineLayout();
-			if (node instanceof UntypableArrayInstanceNode) {
-				c = new ParameterGUIContainer((AbstractParameterChooseNode)node, man, prefix);
-			} else if (node instanceof ClassChooseNode) {
-				c = new ParameterGUIContainer((AbstractParameterChooseNode)node, man, prefix);
-			} else if (node instanceof BooleanChooseNode) {
-				c = new BooleanParameterGUIContainer((BooleanChooseNode)node, man, prefix);
-			} else if (node instanceof ArrayChooseNode) {
-				c = new ParameterGUIContainer((AbstractParameterChooseNode)node, man, prefix);
-			} else if (node instanceof TypableChooseNode) {
-				c = new TypableParameterGUIContainer((TypableChooseNode)node, man, prefix);
-			} else if (node instanceof ConstructorChooseNode) {
-				c = new ConstructorGUIContainer((ConstructorChooseNode)node, man, prefix);
-			} else if (node instanceof LeafChooseNode) {
-				c = new LeafNodeGUIContainer((LeafChooseNode)node, man, prefix);
-			} else if (node instanceof ConstructorNodeChooserPointer) {
-				c = new ConstructorPointerGUIContainer((ConstructorNodeChooserPointer)node, man, prefix);
-			} else {
-				throw new IllegalStateException("Should not be here, undefined choose node");
-			}
+			c = node.createGUIContainer(getNewLineLayout(), prefix);
 			guiComponentMap.put(node, c);
 		} else {
 			c.refresh();

@@ -26,11 +26,14 @@
  */
 package ch.heiafr.isc.datacockpit.tree.tree_model;
 
+import java.awt.LayoutManager;
 import java.lang.reflect.Array;
 import java.util.Map;
 
 import ch.heiafr.isc.datacockpit.general_libraries.utils.Pair;
 import ch.heiafr.isc.datacockpit.general_libraries.utils.TypeParser;
+import ch.heiafr.isc.datacockpit.tree.gui.AbstractGUIContainer;
+import ch.heiafr.isc.datacockpit.tree.gui.TypableParameterGUIContainer;
 
 public class TypableChooseNode extends AbstractParameterChooseNode {
 
@@ -54,6 +57,11 @@ public class TypableChooseNode extends AbstractParameterChooseNode {
 		checkConfigured();		
 	}
 	
+	@Override
+	public AbstractGUIContainer createGUIContainer(LayoutManager layout, int prefix) {
+		return new TypableParameterGUIContainer(this, layout, prefix);
+	}
+
 	public void setTextValue(String t) {
 		textValue = t;
 	}

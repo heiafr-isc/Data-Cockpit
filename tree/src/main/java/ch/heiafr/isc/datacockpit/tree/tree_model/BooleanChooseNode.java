@@ -26,7 +26,11 @@
  */
 package ch.heiafr.isc.datacockpit.tree.tree_model;
 
+import java.awt.LayoutManager;
 import java.util.Map;
+
+import ch.heiafr.isc.datacockpit.tree.gui.AbstractGUIContainer;
+import ch.heiafr.isc.datacockpit.tree.gui.BooleanParameterGUIContainer;
 
 
 public class BooleanChooseNode extends AbstractParameterChooseNode {
@@ -47,6 +51,11 @@ public class BooleanChooseNode extends AbstractParameterChooseNode {
 		checkConfigured();
 	}
 		
+	@Override
+	public AbstractGUIContainer createGUIContainer(LayoutManager layout, int prefix) {
+		return new BooleanParameterGUIContainer(this, layout, prefix);
+	}
+
 	private void addBoolean(boolean bol) {
 		LeafChooseNode newNode = new LeafChooseNode(bol, this.getContainingTreeModel());
 		if (this.getChildCount() == 0 || !this.children.contains(newNode)) {

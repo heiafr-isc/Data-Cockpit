@@ -26,6 +26,7 @@
  */
 package ch.heiafr.isc.datacockpit.tree.tree_model;
 
+import java.awt.LayoutManager;
 import java.io.IOException;
 import java.io.InvalidClassException;
 import java.io.ObjectStreamException;
@@ -37,6 +38,8 @@ import java.util.List;
 import javax.swing.tree.DefaultTreeModel;
 
 import ch.heiafr.isc.datacockpit.general_libraries.utils.Pair;
+import ch.heiafr.isc.datacockpit.tree.gui.AbstractGUIContainer;
+import ch.heiafr.isc.datacockpit.tree.gui.LeafNodeGUIContainer;
 
 
 public class LeafChooseNode extends AbstractChooseNode {
@@ -55,6 +58,11 @@ public class LeafChooseNode extends AbstractChooseNode {
 		checkConfigured();		
 	}
 	
+	@Override
+	public AbstractGUIContainer createGUIContainer(LayoutManager layout, int prefix) {
+		return new LeafNodeGUIContainer(this, layout, prefix);
+	}
+
 	public String getColor() {
 		return "#00AA00";
 	}

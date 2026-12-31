@@ -26,6 +26,7 @@
  */
 package ch.heiafr.isc.datacockpit.tree.tree_model;
 
+import java.awt.LayoutManager;
 import java.awt.event.ActionEvent;
 import java.io.IOException;
 import java.io.Serializable;
@@ -41,6 +42,8 @@ import ch.heiafr.isc.datacockpit.tree.experiment_aut.WrongExperimentException;
 import ch.heiafr.isc.datacockpit.general_libraries.clazzes.ClassUtils;
 import ch.heiafr.isc.datacockpit.general_libraries.utils.Pair;
 import ch.heiafr.isc.datacockpit.general_libraries.logging.Logger;
+import ch.heiafr.isc.datacockpit.tree.gui.AbstractGUIContainer;
+import ch.heiafr.isc.datacockpit.tree.gui.ConstructorGUIContainer;
 
 public class ConstructorChooseNode extends AbstractChooseNode {
 	
@@ -135,6 +138,11 @@ public class ConstructorChooseNode extends AbstractChooseNode {
 		checkConfigured();
 	}
 	
+	@Override
+	public AbstractGUIContainer createGUIContainer(LayoutManager layout, int prefix) {
+		return new ConstructorGUIContainer(this, layout, prefix);
+	}
+
 	private boolean addParameterChooseNode(
 			Class<?> param, 
 			Map<String, String> parsedAnnot, 

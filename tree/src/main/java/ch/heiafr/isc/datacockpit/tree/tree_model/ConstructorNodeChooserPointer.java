@@ -26,6 +26,7 @@
  */
 package ch.heiafr.isc.datacockpit.tree.tree_model;
 
+import java.awt.LayoutManager;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
@@ -38,6 +39,8 @@ import java.util.List;
 import javax.swing.tree.DefaultTreeModel;
 
 import ch.heiafr.isc.datacockpit.general_libraries.utils.Pair;
+import ch.heiafr.isc.datacockpit.tree.gui.AbstractGUIContainer;
+import ch.heiafr.isc.datacockpit.tree.gui.ConstructorPointerGUIContainer;
 
 
 public class ConstructorNodeChooserPointer extends AbstractChooseNode implements Serializable, ActionListener{
@@ -53,6 +56,11 @@ public class ConstructorNodeChooserPointer extends AbstractChooseNode implements
 		checkConfigured();		
 	}
 	
+	@Override
+	public AbstractGUIContainer createGUIContainer(LayoutManager layout, int prefix) {
+		return new ConstructorPointerGUIContainer(this, layout, prefix);
+	}
+
 	public boolean isCartesianEnabled() {
 		return isCartesianEnabled;
 	}

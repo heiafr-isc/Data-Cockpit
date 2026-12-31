@@ -26,6 +26,7 @@
  */
 package ch.heiafr.isc.datacockpit.tree.tree_model;
 
+import java.awt.LayoutManager;
 import java.io.IOException;
 import java.io.Serializable;
 import java.lang.annotation.Annotation;
@@ -34,6 +35,7 @@ import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.TreeNode;
 
 import ch.heiafr.isc.datacockpit.general_libraries.utils.Pair;
+import ch.heiafr.isc.datacockpit.tree.gui.AbstractGUIContainer;
 
 public abstract class AbstractChooseNode extends DefaultMutableTreeNode implements Iterable<Pair<Object, ObjectRecipe<?>>>, Serializable {
 
@@ -63,6 +65,14 @@ public abstract class AbstractChooseNode extends DefaultMutableTreeNode implemen
 		}
 	}
 
+
+	/**
+	 * Creates the row that represents this node in the tree.
+	 * @param layout the layout manager for the row
+	 * @param prefix the indentation level of this node
+	 * @return a new container for this node
+	 */
+	public abstract AbstractGUIContainer createGUIContainer(LayoutManager layout, int prefix);
 
 	public abstract List<ActionItem> getActions();
 
